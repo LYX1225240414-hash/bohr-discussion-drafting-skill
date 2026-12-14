@@ -41,7 +41,7 @@ def main(argv=None):
     if args.input_dir:
         common += ['--input-dir', args.input_dir]
 
-    rc = step('prepare.py', common + ['--work', args.work])
+    rc = step('prepare.py', common + ['--work', args.work, '--out', args.out])
     if rc in (2, 6):
         return rc
     rc = step('compose.py', ['--work', args.work])
