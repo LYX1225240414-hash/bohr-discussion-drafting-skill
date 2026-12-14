@@ -1,0 +1,17 @@
+{
+  "case_id": "C01",
+  "topic": "g-C3N4 光催化产氢",
+  "style": {
+    "language": "zh",
+    "register": "学术论文讨论",
+    "tense": "结果一律用过去时"
+  },
+  "word_range": "600–800 字",
+  "outline": [
+    {"item": "在可见光下，Pt 负载量 3 wt% 时产氢速率最高", "source_status": "read", "refs": ["R01"]},
+    {"item": "420 nm 处的表观量子效率为 3.8%", "source_status": "read", "refs": ["R02"]},
+    {"item": "三次循环后活性保持稳定", "source_status": "read", "refs": ["R03"]},
+    {"item": "负载量继续提高后速率下降的原因是否与遮蔽效应有关", "source_status": "unread"},
+    {"item": "建议后续用瞬态吸收光谱确认载流子寿命", "source_status": "read"}
+  ]
+}
