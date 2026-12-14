@@ -1,0 +1,29 @@
+{
+  "case_id": "C01",
+  "ok": true,
+  "checks": {
+    "number_provenance": 0,
+    "supported_claims": 9,
+    "unsupported_claims": 0,
+    "unanchored_hedges": 0,
+    "defect_framing": 0,
+    "boundary_covered": 3,
+    "boundary_total": 3,
+    "chars": 603,
+    "word_range": [
+      600,
+      800
+    ],
+    "language": "zh",
+    "sentences": 16,
+    "numbers_quoted_from_outline": 0,
+    "quoted_values": []
+  },
+  "issues": [],
+  "sentence_types": {
+    "fact": 9,
+    "open_question": 4,
+    "recommendation": 0,
+    "synthesis": 3
+  }
+}
