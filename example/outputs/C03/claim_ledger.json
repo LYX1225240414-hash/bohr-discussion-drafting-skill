@@ -1,0 +1,191 @@
+{
+  "case_id": "C03",
+  "sentences": [
+    {
+      "id": "S01",
+      "text": "悬尾实验中，应激组不动时间为 148 s，对照组为 96 s，每组 10 只。",
+      "claim_type": "fact",
+      "anchors": [
+        "R01"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S02",
+      "text": "旷场实验中两组总路程分别为 3120 cm 与 3185 cm，未观察到显著差异。",
+      "claim_type": "fact",
+      "anchors": [
+        "R02"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S03",
+      "text": "应激组海马 BDNF 蛋白相对表达量为 0.68，对照组为 1.00，Western blot 重复 3 次。",
+      "claim_type": "fact",
+      "anchors": [
+        "R03"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S04",
+      "text": "综合来看，悬尾实验中，应激组不动时间为 148 s，对照组为 96 s，每组 10 只；",
+      "claim_type": "fact",
+      "anchors": [
+        "R01"
+      ],
+      "evidence_coverage": 0.833,
+      "checks": []
+    },
+    {
+      "id": "S05",
+      "text": "旷场实验中两组总路程分别为 3120 cm 与 3185 cm。",
+      "claim_type": "fact",
+      "anchors": [
+        "R02"
+      ],
+      "evidence_coverage": 0.96,
+      "checks": []
+    },
+    {
+      "id": "S06",
+      "text": "上述结果的适用范围受实验设计限定：行为学测试由同一名操作者完成，未采用盲法评分。",
+      "claim_type": "fact",
+      "anchors": [
+        "R05"
+      ],
+      "evidence_coverage": 0.553,
+      "checks": []
+    },
+    {
+      "id": "S07",
+      "text": "本研究的限制在于，第二批动物的糖水偏好实验因设备故障未完成，数据缺失。",
+      "claim_type": "fact",
+      "anchors": [
+        "R06"
+      ],
+      "evidence_coverage": 0.758,
+      "checks": []
+    },
+    {
+      "id": "S08",
+      "text": "需要指出，本研究只纳入雄性动物，应激周期为 21 d，未观察更长周期的效应；",
+      "claim_type": "fact",
+      "anchors": [
+        "R07"
+      ],
+      "evidence_coverage": 0.824,
+      "checks": []
+    },
+    {
+      "id": "S09",
+      "text": "这一阴性结果本身即为结论的一部分。",
+      "claim_type": "synthesis",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S10",
+      "text": "至于“会不会还有别的因素（如饲养笼位、操作者）影响了行为学结果”，现有记录尚不足以判断，本文不作结论，留待后续核实。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.036,
+      "checks": []
+    },
+    {
+      "id": "S11",
+      "text": "至于“第二批动物的糖水偏好数据未能取得，无法判断快感缺失”，现有记录尚不足以判断，本文不作结论，留待后续核实。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.151,
+      "checks": []
+    },
+    {
+      "id": "S12",
+      "text": "后续增加雌性动物并延长应激周期。",
+      "claim_type": "recommendation",
+      "anchors": [],
+      "evidence_coverage": 0.214,
+      "checks": []
+    },
+    {
+      "id": "S13",
+      "text": "综上，本文只在记录覆盖的范围内陈述结论，尚未取得数据的部分已单列为待核实问题。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S14",
+      "text": "上述待核实问题不改变已记录观察的表述力度，也不会被写成研究本身的缺陷。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S15",
+      "text": "对没有记录支持的说法，本文保留为待核实问题，而不写成结论或缺陷。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S16",
+      "text": "这两项观察各自对应不同的实验条件，本文按记录条件分别陈述。",
+      "claim_type": "synthesis",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S17",
+      "text": "纳入讨论的每项观察都以对应记录的原值为准。",
+      "claim_type": "synthesis",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S18",
+      "text": "记录中未给出的量，本文不作估计。",
+      "claim_type": "synthesis",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    }
+  ],
+  "boundary": [
+    {
+      "id": "B01",
+      "kind": "design",
+      "record": "R05",
+      "quote": "行为学测试由同一名操作者完成，未采用盲法评分。",
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B02",
+      "kind": "limitation",
+      "record": "R06",
+      "quote": "第二批动物的糖水偏好实验因设备故障未完成，数据缺失。",
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B03",
+      "kind": "negative",
+      "record": "R07",
+      "quote": "本研究只纳入雄性动物，应激周期为 21 d，未观察更长周期的效应。",
+      "coverage": 0.966,
+      "covered": true
+    }
+  ]
+}
