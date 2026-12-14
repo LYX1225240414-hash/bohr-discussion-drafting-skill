@@ -82,7 +82,7 @@ def audit(text, brief):
     recs = [o for o in brief['outline'] if o['kind'] == 'recommendation']
     lim_pool = case_io.grams(''.join(b['quote'] for b in brief['boundary']
                                      if b['kind'] in ('limitation', 'design')), 3)
-    issues, ledger = [], []
+    issues, ledger, quoted = [], [], set()
 
     for idx, sent in enumerate(sents, 1):
         sid = 'S%02d' % idx
@@ -102,6 +102,7 @@ def audit(text, brief):
                 continue
             if is_open and num in outline_num:
                 row['checks'].append('quoted_in_question')
+                quoted.add(num)
                 continue
             near = [n for n in rec_num if n.startswith(num) or num.startswith(n)]
             code = 'rounded_number' if near else 'fabricated_number'
@@ -187,6 +188,10 @@ def audit(text, brief):
         'boundary_total': len(boundary_rows),
         'chars': chars, 'word_range': [lo, hi], 'language': lang,
         'sentences': len(sents),
+        # numbers that exist only in the outline and are quoted inside an open
+        # question: legitimate, and listed so a reviewer sees them
+        'numbers_quoted_from_outline': len(quoted),
+        'quoted_values': sorted(quoted),
     }
     return {'ok': not issues, 'issues': issues, 'checks': checks,
             'ledger': ledger, 'boundary': boundary_rows,
