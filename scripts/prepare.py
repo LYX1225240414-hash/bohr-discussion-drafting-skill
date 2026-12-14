@@ -174,11 +174,46 @@ def write(path, text):
         fh.write(text)
 
 
+def emit_empty_result(out_dir, case_id, code, reason):
+    """Leave a contract-shaped result.json even when the case cannot be drafted.
+
+    The platform reads /app/output/result.json; an empty output directory looks
+    like "nothing was produced", while an honest partial record says what failed.
+    """
+    skeleton = {
+        'case_id': case_id,
+        'status': 'partial',
+        'result': {'text': '', 'language': None, 'char_count': 0,
+                   'char_count_rule': '去掉空白后的非空白字符数',
+                   'word_range': None, 'in_range': False,
+                   'paragraphs': 0, 'sentences': 0},
+        'evidence': [],
+        'claim_ledger': [],
+        'boundary': [],
+        'audit': {'ok': False, 'issues': [{'sentence': None, 'code': code, 'detail': reason}],
+                  'checks': {}, 'body_source': None},
+        'uncertainties': [{'object': 'case', 'question': reason,
+                           'source_status': 'case_unusable' if code == 'case_unusable'
+                           else 'no_outline',
+                           'why_open': '材料侧问题，未生成正文'}],
+        'reproducibility': {'sha256': case_io.sha256_text(''), 'case_json': None,
+                            'case_json_sha256': None, 'materials': [],
+                            'skill_version': 'v1.0.0', 'deterministic': True},
+    }
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        write(os.path.join(out_dir, 'result.json'),
+              json.dumps(skeleton, ensure_ascii=False, indent=2) + '\n')
+    except OSError:
+        pass
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='build the discussion drafting brief')
     ap.add_argument('--case', default=None, help='path to case.json')
     ap.add_argument('--input-dir', default=None, help='dir holding case.json + materials/')
     ap.add_argument('--work', default='/app/work', help='work dir for brief/plan')
+    ap.add_argument('--out', default='/app/output', help='output dir for the partial result.json')
     args = ap.parse_args(argv)
 
     case = case_io.load_case(args.case, args.input_dir)
@@ -189,6 +224,7 @@ def main(argv=None):
                  'word_range': [600, 800], 'style': {}, 'forbidden': FORBIDDEN}
         write(os.path.join(args.work, 'brief.json'),
               json.dumps(brief, ensure_ascii=False, indent=2) + '\n')
+        emit_empty_result(args.out, None, 'case_unusable', '; '.join(brief['issues']))
         sys.stderr.write('case.json unusable: %s\n' % '; '.join(brief['issues']))
         return 2
 
@@ -225,6 +261,8 @@ def main(argv=None):
           % (brief['case_id'], len(outline), counts['fact'], counts['unverified'],
              counts['recommendation'], len(boundary)))
     if not outline:
+        emit_empty_result(args.out, brief['case_id'], 'no_outline',
+                          'no outline items in case.json; nothing to draft')
         sys.stderr.write('no outline items; nothing to draft\n')
         return 6
     if case['issues']:
