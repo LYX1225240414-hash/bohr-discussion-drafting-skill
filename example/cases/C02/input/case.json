@@ -1,0 +1,19 @@
+{
+  "case_id": "C02",
+  "topic": "Cu 基催化剂电催化 CO2 还原",
+  "style": {
+    "language": "zh",
+    "register": "学术论文讨论",
+    "tense": "结果一律用过去时"
+  },
+  "word_range": "600–800 字",
+  "outline": [
+    {"item": "Cu2O 衍生催化剂在 -1.1 V vs RHE 下 CO 法拉第效率为 71%", "source_status": "read", "refs": ["R01"]},
+    {"item": "粗糙化处理后 C2 产物比例提升", "source_status": "read", "refs": ["R02"]},
+    {"item": "12 h 恒电位电解后电流密度保持原值的 88%", "source_status": "read", "refs": ["R03"]},
+    {"item": "电解液中 K+ 浓度对 C2/C1 选择性的影响尚未取得数据", "source_status": "missing"},
+    {"item": "原位拉曼所测表面 Cu+ 物种在反应 1 h 内是否完全还原", "source_status": "unread"},
+    {"item": "不同电位区间的产物分布差异是否由局部 pH 变化主导", "source_status": "access_failed"},
+    {"item": "建议后续结合流动池与气体扩散电极进一步放大电流", "source_status": "read"}
+  ]
+}
