@@ -80,7 +80,7 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 | `result.in_range` | bool | `char_count` 是否落在 `word_range` 内 |
 | `result.paragraphs` | int | 段落数 |
 | `result.sentences` | int | 句数（按 。！？；切分） |
-| `evidence` | array | 被正文实际引用的记录：`{id, record, material, line, numbers[]}`；提纲侧 `{id:"claim:O01", outline, kind, anchors[]}` |
+| `evidence` | array | 记录侧行：`{id, record, material, line, numbers[], used_in_body}`——凡被正文引用**或被任一 claim 的 `anchors` 引用**的记录都出一行，`used_in_body=false` 表示该记录只作提纲依据、正文未逐字引用，因此 `claim:*` 行的每个 anchor 都能回指到具体文件与行号；提纲侧行：`{id:"claim:O01", outline, kind, anchors[]}` |
 | `claim_ledger` | array | 逐句台账：`{id, text, claim_type, anchors[], evidence_coverage, checks[]}`；`claim_type ∈ fact/open_question/recommendation/synthesis` |
 | `boundary` | array | `{id, kind, record, quote, coverage, covered}`；`covered=false` 即漏边界 |
 | `audit.ok` | bool | 与 `status` 同源 |
@@ -118,10 +118,10 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 
 | 情形 | 行为 | 退出码 |
 |---|---|---|
-| `/input/case.json` 不存在 | 仍写 `brief.json`（含 `issues`），不产出正文；不改猜路径 | 2 |
-| `case.json` 非法 JSON | 同上，`issues` 写明解析错误 | 2 |
+| `/input/case.json` 不存在 | 仍写 `brief.json`（含 `issues`），并在 `/app/output/result.json` 留一份契约同形的空记录（`status=partial`、`case_id=null`、`result.text=""`、`audit.issues[0].code=case_unusable`）；不改猜路径、不编造正文 | 2 |
+| `case.json` 非法 JSON | 同上，`issues` 与 `uncertainties[0].question` 写明解析错误 | 2 |
 | 材料为空但 `case.json` 有记录字段 | 从 `case.json` 取记录继续跑 | 0 或 3 |
-| 无提纲条目 | 写 `brief.json` 后停止，不编造提纲 | 6 |
+| 无提纲条目 | 写 `brief.json` 与空记录 `result.json`（`audit.issues[0].code=no_outline`）后停止，不编造提纲 | 6 |
 | 记录为空 | 正文只保留边界说明与待核实清单，`status=partial` | 0 或 4 |
 | 字数不足且材料无更多内容 | 只用"由记录派生的条件句/重述句"补足；仍不足则如实报 `word_count_out_of_range` | 4 |
 | 输出目录不可写 | 报错退出，不静默；`/app/outputs` 镜像失败不影响主产物 | 5 |
@@ -137,8 +137,9 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 | `scripts/finalize.py` | 7 项审计、`result.json` 与镜像 | 330 |
 | `scripts/run_case.py` | 一条命令串起三步 | 55 |
 | `example/cases/C01..C03/input/` | 基础/进阶/挑战三个示例案例（`case.json` + `materials/`） | — |
+| `example/outputs/C01..C03/` | 上面三个案例的**真实跑出来的**产物（每个 4 件：`result.json`、`discussion.md`、`claim_ledger.json`、`audit.json`），用于对照「输入 → 产物」并核对判定口径；不是预置答案，重跑会得到逐字节相同的文件 | — |
 
-包内文本文件 14 个（含示例案例）、总计 78.8KB、单文件 <20KB，无符号链接、无二进制、无 `__pycache__`。
+包内文本文件 26 个（含示例案例与示例产物）、总计约 141KB、单文件最大 18.0KB（`scripts/case_io.py`），无符号链接、无二进制、无 `__pycache__`。
 
 ## 7. 最小示例
 
