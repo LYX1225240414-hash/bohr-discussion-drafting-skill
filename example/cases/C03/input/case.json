@@ -1,0 +1,18 @@
+{
+  "case_id": "C03",
+  "topic": "慢性应激模型小鼠的行为学与海马指标",
+  "style": {
+    "language": "zh",
+    "register": "学术论文讨论",
+    "tense": "结果一律用过去时"
+  },
+  "word_range": "600–800 字",
+  "outline": [
+    {"item": "应激组在悬尾实验中不动时间比对照组延长", "source_status": "read", "refs": ["R01"]},
+    {"item": "两组在旷场实验中的总路程没有差异", "source_status": "read", "refs": ["R02"]},
+    {"item": "应激组海马 BDNF 蛋白水平下降", "source_status": "read", "refs": ["R03"]},
+    {"item": "会不会还有别的因素（如饲养笼位、操作者）影响了行为学结果", "source_status": "unread"},
+    {"item": "第二批动物的糖水偏好数据未能取得，无法判断快感缺失", "source_status": "access_failed"},
+    {"item": "建议后续增加雌性动物并延长应激周期", "source_status": "read"}
+  ]
+}
