@@ -28,6 +28,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import case_io
 
 THRESH_SUPPORT = 0.30
+
+
+def portable_path(path, keep=3):
+    """Report a machine-independent path: never leak the caller's absolute root.
+
+    /input/case.json stays as is; anything else keeps its last `keep` components
+    in POSIX form, so the record reads the same on any machine.
+    """
+    if not path:
+        return None
+    q = str(path).replace('\\', '/')
+    if '/input/' in q:
+        return '/input/' + q.split('/input/', 1)[1]
+    parts = [p for p in q.split('/') if p]
+    return '/'.join(parts[-keep:])
 THRESH_BOUNDARY = 0.50
 CITE_RE = re.compile(r'(?:et al\.|\[\d+\]|doi:|https?://|www\.)')
 # A claim verb turns connector prose into an assertion that needs evidence.
@@ -200,16 +215,25 @@ def audit(text, brief):
 
 
 def evidence_of(brief, audit_res):
-    """Evidence list: one row per record actually anchored by a sentence."""
+    """Evidence list: one row per record the body uses or a claim cites.
+
+    A claim may lean on a record that never made it into the body verbatim; the
+    row still ships (used_in_body=false) so that every anchor in claim:* rows
+    resolves to a located line instead of dangling.
+    """
     used = set()
     for row in audit_res['ledger']:
         used.update(row['anchors'])
+    cited = set(used)
+    for row in brief['outline']:
+        cited.update(row['anchors'])
     out = []
     for rec in brief['records']:
-        if rec['id'] in used:
+        if rec['id'] in cited:
             out.append({'id': rec['id'], 'record': rec['text'],
                         'material': rec['material'], 'line': rec['line'],
-                        'numbers': case_io.numbers(rec['text'])})
+                        'numbers': case_io.numbers(rec['text']),
+                        'used_in_body': rec['id'] in used})
     for row in brief['outline']:
         if row['anchors']:
             out.append({'id': 'claim:' + row['id'], 'outline': row['text'],
@@ -252,7 +276,7 @@ def assemble_result(text, brief, audit_res, source):
         'uncertainties': uncertainties,
         'reproducibility': {
             'sha256': case_io.sha256_text(text),
-            'case_json': brief.get('case_json'),
+            'case_json': portable_path(brief.get('case_json')),
             'case_json_sha256': (case_io.sha256_file(brief['case_json'])
                                  if brief.get('case_json') and os.path.isfile(brief['case_json'])
                                  else None),
