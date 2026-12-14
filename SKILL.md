@@ -106,7 +106,9 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 
 禁用套话（`brief.forbidden`，命中即 `forbidden_phrase`）：`可能受到多种…`、`尚需进一步研究`、`由于时间与条件限制`、`存在较大不足`。这四类是没有材料支撑的通用设防，正是本题要预防的对象。
 
-`checks` 计数键：`number_provenance`、`supported_claims`、`unsupported_claims`、`unanchored_hedges`、`defect_framing`、`boundary_covered`、`boundary_total`、`chars`、`word_range`、`language`、`sentences`。
+`checks` 计数键：`number_provenance`、`supported_claims`、`unsupported_claims`、`unanchored_hedges`、`defect_framing`、`boundary_covered`、`boundary_total`、`chars`、`word_range`、`language`、`sentences`、`numbers_quoted_from_outline`（数量）与 `quoted_values`（值列表）。
+
+唯一豁免：某个数字只出现在提纲、未出现在记录中，且它被原样引用在「待核实/不作结论/留待」这类开放问句里时，不算编造，但要计入 `numbers_quoted_from_outline` 并列出 `quoted_values`，供复核者逐个核。
 
 ### 4.1 Agent 正文不合格时的处置（不阻断交付）
 
