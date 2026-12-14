@@ -1,0 +1,177 @@
+{
+  "case_id": "C01",
+  "sentences": [
+    {
+      "id": "S01",
+      "text": "在可见光（λ ≥ 420 nm）下测定了 1、2、3、5 wt% Pt/g-C3N4 的产氢速率，3 wt% 时最高，为 1860 μmol g-1 h-1。",
+      "claim_type": "fact",
+      "anchors": [
+        "R01"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S02",
+      "text": "420 nm 单色光下测得表观量子效率 3.8%，重复测定 3 次。",
+      "claim_type": "fact",
+      "anchors": [
+        "R02"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S03",
+      "text": "循环稳定性实验共 3 次，每次 4 h，第三次结束后产氢速率 1790 μmol g-1 h-1，未见明显衰减。",
+      "claim_type": "fact",
+      "anchors": [
+        "R03"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S04",
+      "text": "综合来看，在可见光（λ ≥ 420 nm）下测定了 1、2、3、5 wt% Pt/g-C3N4 的产氢速率；",
+      "claim_type": "fact",
+      "anchors": [
+        "R01"
+      ],
+      "evidence_coverage": 0.867,
+      "checks": []
+    },
+    {
+      "id": "S05",
+      "text": "420 nm 单色光下测得表观量子效率 3.8%。",
+      "claim_type": "fact",
+      "anchors": [
+        "R02"
+      ],
+      "evidence_coverage": 0.95,
+      "checks": []
+    },
+    {
+      "id": "S06",
+      "text": "需要指出，5 wt% 样品产氢速率降至 1240 μmol g-1 h-1，未观察到样品颜色与晶相的变化；",
+      "claim_type": "fact",
+      "anchors": [
+        "R04"
+      ],
+      "evidence_coverage": 0.889,
+      "checks": []
+    },
+    {
+      "id": "S07",
+      "text": "这一阴性结果本身即为结论的一部分。",
+      "claim_type": "synthesis",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S08",
+      "text": "上述结果的适用范围受实验设计限定：全部实验均在 25 °C、常压、10 vol% 三乙醇胺水溶液中进行，每次实验只采一个气样，仅做单点采样。",
+      "claim_type": "fact",
+      "anchors": [
+        "R05"
+      ],
+      "evidence_coverage": 0.734,
+      "checks": []
+    },
+    {
+      "id": "S09",
+      "text": "本研究的限制在于，本工作未进行瞬态吸收光谱表征，载流子寿命数据缺失。",
+      "claim_type": "fact",
+      "anchors": [
+        "R06"
+      ],
+      "evidence_coverage": 0.719,
+      "checks": []
+    },
+    {
+      "id": "S10",
+      "text": "至于“负载量继续提高后速率下降的原因是否与遮蔽效应有关”，现有记录尚不足以判断，本文不作结论，留待后续核实。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S11",
+      "text": "后续用瞬态吸收光谱确认载流子寿命。",
+      "claim_type": "fact",
+      "anchors": [
+        "R06"
+      ],
+      "evidence_coverage": 0.467,
+      "checks": []
+    },
+    {
+      "id": "S12",
+      "text": "综上，本文只在记录覆盖的范围内陈述结论，尚未取得数据的部分已单列为待核实问题。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S13",
+      "text": "上述待核实问题不改变已记录观察的表述力度，也不会被写成研究本身的缺陷。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S14",
+      "text": "对没有记录支持的说法，本文保留为待核实问题，而不写成结论或缺陷。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S15",
+      "text": "这两项观察各自对应不同的实验条件，本文按记录条件分别陈述。",
+      "claim_type": "synthesis",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    },
+    {
+      "id": "S16",
+      "text": "纳入讨论的每项观察都以对应记录的原值为准。",
+      "claim_type": "synthesis",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    }
+  ],
+  "boundary": [
+    {
+      "id": "B01",
+      "kind": "negative",
+      "record": "R04",
+      "quote": "5 wt% 样品产氢速率降至 1240 μmol g-1 h-1，未观察到样品颜色与晶相的变化。",
+      "coverage": 0.975,
+      "covered": true
+    },
+    {
+      "id": "B02",
+      "kind": "design",
+      "record": "R05",
+      "quote": "全部实验均在 25 °C、常压、10 vol% 三乙醇胺水溶液中进行，每次实验只采一个气样，仅做单点采样。",
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B03",
+      "kind": "limitation",
+      "record": "R06",
+      "quote": "本工作未进行瞬态吸收光谱表征，载流子寿命数据缺失。",
+      "coverage": 1.0,
+      "covered": true
+    }
+  ]
+}
