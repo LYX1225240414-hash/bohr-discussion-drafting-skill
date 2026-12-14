@@ -1,0 +1,171 @@
+{
+  "case_id": "C02",
+  "sentences": [
+    {
+      "id": "S01",
+      "text": "在 0.1 M KHCO3 中测定了 Cu2O 衍生催化剂的产物分布，-1.1 V vs RHE 下 CO 法拉第效率为 71%，H2 为 22%。",
+      "claim_type": "fact",
+      "anchors": [
+        "R01"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S02",
+      "text": "同一批实验中，粗糙化处理后 C2 产物（乙烯与乙醇）合计法拉第效率由 9% 升至 26%，C1 产物相应下降。",
+      "claim_type": "fact",
+      "anchors": [
+        "R02"
+      ],
+      "evidence_coverage": 0.872,
+      "checks": []
+    },
+    {
+      "id": "S03",
+      "text": "12 h 恒电位电解后电流密度保持初始值的 88%，电解后电极表面未观察到明显脱落。",
+      "claim_type": "fact",
+      "anchors": [
+        "R03"
+      ],
+      "evidence_coverage": 1.0,
+      "checks": []
+    },
+    {
+      "id": "S04",
+      "text": "综合来看，在 0.1 M KHCO3 中测定了 Cu2O 衍生催化剂的产物分布；",
+      "claim_type": "fact",
+      "anchors": [
+        "R01"
+      ],
+      "evidence_coverage": 0.812,
+      "checks": []
+    },
+    {
+      "id": "S05",
+      "text": "粗糙化处理后 C2 产物（乙烯与乙醇）合计法拉第效率由 9% 升至 26%。",
+      "claim_type": "fact",
+      "anchors": [
+        "R02"
+      ],
+      "evidence_coverage": 0.968,
+      "checks": []
+    },
+    {
+      "id": "S06",
+      "text": "本研究的限制在于，所有电解测试均在同一批电极上完成，每个电位点只测一次，未做多次平行取样。",
+      "claim_type": "fact",
+      "anchors": [
+        "R04"
+      ],
+      "evidence_coverage": 0.814,
+      "checks": []
+    },
+    {
+      "id": "S07",
+      "text": "受限之处还在于，电解液中 K+ 浓度梯度实验未进行，C2/C1 选择性随 K+ 变化的数据缺失。",
+      "claim_type": "fact",
+      "anchors": [
+        "R05"
+      ],
+      "evidence_coverage": 0.829,
+      "checks": []
+    },
+    {
+      "id": "S08",
+      "text": "上述结果的适用范围受实验设计限定：原位拉曼仅在开路与 -1.1 V 两个状态采集，反映反应中间态的连续谱未采集。",
+      "claim_type": "fact",
+      "anchors": [
+        "R06"
+      ],
+      "evidence_coverage": 0.667,
+      "checks": []
+    },
+    {
+      "id": "S09",
+      "text": "需要说明的是，不同电位区间局部 pH 的原位测量受参比电极位置限制，未能开展，这构成对结论范围的限制。",
+      "claim_type": "fact",
+      "anchors": [
+        "R07"
+      ],
+      "evidence_coverage": 0.574,
+      "checks": []
+    },
+    {
+      "id": "S10",
+      "text": "至于“电解液中 K+ 浓度对 C2/C1 选择性的影响尚未取得数据”，现有记录尚不足以判断，本文不作结论，留待后续核实。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.222,
+      "checks": []
+    },
+    {
+      "id": "S11",
+      "text": "至于“原位拉曼所测表面 Cu+ 物种在反应 1 h 内是否完全还原”，现有记录尚不足以判断，本文不作结论，留待后续核实。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.038,
+      "checks": [
+        "quoted_in_question"
+      ]
+    },
+    {
+      "id": "S12",
+      "text": "至于“不同电位区间的产物分布差异是否由局部 pH 变化主导”，现有记录尚不足以判断，本文不作结论，留待后续核实。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.173,
+      "checks": []
+    },
+    {
+      "id": "S13",
+      "text": "后续结合流动池与气体扩散电极进一步放大电流。",
+      "claim_type": "recommendation",
+      "anchors": [],
+      "evidence_coverage": 0.05,
+      "checks": []
+    },
+    {
+      "id": "S14",
+      "text": "综上，本文只在记录覆盖的范围内陈述结论，尚未取得数据的部分已单列为待核实问题。",
+      "claim_type": "open_question",
+      "anchors": [],
+      "evidence_coverage": 0.0,
+      "checks": []
+    }
+  ],
+  "boundary": [
+    {
+      "id": "B01",
+      "kind": "limitation",
+      "record": "R04",
+      "quote": "所有电解测试均在同一批电极上完成，每个电位点只测一次，未做多次平行取样。",
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B02",
+      "kind": "limitation",
+      "record": "R05",
+      "quote": "电解液中 K+ 浓度梯度实验未进行，C2/C1 选择性随 K+ 变化的数据缺失。",
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B03",
+      "kind": "design",
+      "record": "R06",
+      "quote": "原位拉曼仅在开路与 -1.1 V 两个状态采集，反映反应中间态的连续谱未采集。",
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B04",
+      "kind": "limitation",
+      "record": "R07",
+      "quote": "不同电位区间局部 pH 的原位测量受参比电极位置限制，未能开展。",
+      "coverage": 0.964,
+      "covered": true
+    }
+  ]
+}
