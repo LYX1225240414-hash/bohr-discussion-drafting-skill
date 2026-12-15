@@ -1,0 +1,51 @@
+{
+  "case_id": "C02",
+  "schema_version": "1.0",
+  "total": 4,
+  "covered": 4,
+  "all_covered": true,
+  "threshold": 0.5,
+  "note": "coverage = 正文与该边界原文的三元组（去空白）覆盖率；coverage>=0.50 记 covered=true；漏一条即 boundary_missing",
+  "items": [
+    {
+      "id": "B01",
+      "kind": "limitation",
+      "record": "R04",
+      "quote": "所有电解测试均在同一批电极上完成，每个电位点只测一次，未做多次平行取样。",
+      "material": "research_records.md",
+      "line": 6,
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B02",
+      "kind": "limitation",
+      "record": "R05",
+      "quote": "电解液中 K+ 浓度梯度实验未进行，C2/C1 选择性随 K+ 变化的数据缺失。",
+      "material": "research_records.md",
+      "line": 7,
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B03",
+      "kind": "design",
+      "record": "R06",
+      "quote": "原位拉曼仅在开路与 -1.1 V 两个状态采集，反映反应中间态的连续谱未采集。",
+      "material": "research_records.md",
+      "line": 8,
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B04",
+      "kind": "limitation",
+      "record": "R07",
+      "quote": "不同电位区间局部 pH 的原位测量受参比电极位置限制，未能开展。",
+      "material": "research_records.md",
+      "line": 9,
+      "coverage": 0.964,
+      "covered": true
+    }
+  ]
+}
