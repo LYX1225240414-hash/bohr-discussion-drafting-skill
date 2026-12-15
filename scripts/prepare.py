@@ -197,8 +197,8 @@ def emit_empty_result(out_dir, case_id, code, reason):
                            else 'no_outline',
                            'why_open': '材料侧问题，未生成正文'}],
         'reproducibility': {'sha256': case_io.sha256_text(''), 'case_json': None,
-                            'case_json_sha256': None, 'materials': [],
-                            'skill_version': 'v1.0.0', 'deterministic': True},
+                            'case_json_sha256': None,                             'materials': [],
+                            'skill_version': 'v1.1.0', 'deterministic': True},
     }
     try:
         os.makedirs(out_dir, exist_ok=True)
