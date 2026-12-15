@@ -7,12 +7,18 @@ If the preferred body fails the audit and the baseline passes, the baseline is
 delivered instead and the run is marked partial — a violating body is never
 handed in.
 
-Writes
+Writes (ten deliverables in <out>, see artifacts.py for the last six)
     <out>/result.json        case_id, result.text, evidence, status, uncertainties,
                              claim_ledger, boundary, audit, reproducibility
     <out>/discussion.md      the delivered body, clean text
     <out>/claim_ledger.json  one row per sentence: anchors, claim type, checks
     <out>/audit.json         seven machine-checkable checks with counts
+    <out>/evidence.json      anchor rows: records (material+line) and claim:Oxx rows
+    <out>/boundary.json      boundary inventory with material/line and coverage
+    <out>/plan.json          outline three-way classification and deciding rule
+    <out>/summary.md         one-page recap of the same numbers
+    <out>/run-log.json       deterministic pipeline log (no wall-clock time)
+    <out>/manifest.json      sha256 + bytes of the other nine files
     <out>/../outputs/result.json  same JSON, for readers that scan outputs/
 
 Exit codes: 0 clean, 4 findings (partial), 2 no case.json, 7 no draft available.
@@ -25,6 +31,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import artifacts
 import case_io
 
 THRESH_SUPPORT = 0.30
@@ -281,7 +288,7 @@ def assemble_result(text, brief, audit_res, source):
                                  if brief.get('case_json') and os.path.isfile(brief['case_json'])
                                  else None),
             'materials': brief.get('materials', []),
-            'skill_version': 'v1.0.0',
+            'skill_version': artifacts.SKILL_VERSION,
             'deterministic': True,
         },
     }
@@ -344,6 +351,7 @@ def main(argv=None):
                {'case_id': brief['case_id'], 'ok': audit_res['ok'],
                 'checks': audit_res['checks'], 'issues': audit_res['issues'],
                 'sentence_types': audit_res['sentence_types']})
+    artifacts.write_all(args.out, brief, audit_res, result)
     mirror(args.out, result)
 
     codes = sorted({i['code'] for i in audit_res['issues']})
