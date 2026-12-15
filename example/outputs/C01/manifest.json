@@ -1,0 +1,54 @@
+{
+  "case_id": "C01",
+  "skill_version": "v1.1.0",
+  "schema_version": "1.0",
+  "count": 9,
+  "note": "manifest.json 自身不列入；sha256 为该文件字节的 SHA-256",
+  "files": [
+    {
+      "path": "audit.json",
+      "bytes": 542,
+      "sha256": "bb5215c5a52e004cc8513b9a40cbf3f9edb17b1c8d2998d9202519bf924a5fef"
+    },
+    {
+      "path": "boundary.json",
+      "bytes": 1206,
+      "sha256": "f3c101b1e13d6a6adbefdf47901236d67441c66d1c4fd214d2cab416b34284e0"
+    },
+    {
+      "path": "claim_ledger.json",
+      "bytes": 5065,
+      "sha256": "9ee2ab1573535c981e2ebbf346b5d797d9c554ee1886632b4f0e7ee6a84b967b"
+    },
+    {
+      "path": "discussion.md",
+      "bytes": 1614,
+      "sha256": "e3ebc80e8420661071e86b9cdf02cadb78eb6b2be913c9b0c5bd7ce345441362"
+    },
+    {
+      "path": "evidence.json",
+      "bytes": 3259,
+      "sha256": "090ed3525f97e72cb306b72bd332ec93a79760753577754ab90a511d06d90371"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 2456,
+      "sha256": "fe612cb4366baeeef1e6f46cb7138da8bbcbe536413fb93cfbf988548341e19d"
+    },
+    {
+      "path": "result.json",
+      "bytes": 11045,
+      "sha256": "9f2e5e5315a019db51595845f8eea63b21210bc1b5060f88dd2b119705138e21"
+    },
+    {
+      "path": "run-log.json",
+      "bytes": 1776,
+      "sha256": "27ade3abdae4e229e4cb2053e4ef6d07f9a4b126e34fdd2073f18c98ee4cd4b5"
+    },
+    {
+      "path": "summary.md",
+      "bytes": 3089,
+      "sha256": "dba27478fa32f80252c63536af2ea05ce76975f8bba83339f5cf4e2569106c7b"
+    }
+  ]
+}
