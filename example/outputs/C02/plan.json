@@ -1,0 +1,159 @@
+{
+  "case_id": "C02",
+  "schema_version": "1.0",
+  "count": 7,
+  "counts": {
+    "fact": 3,
+    "unverified": 3,
+    "recommendation": 1
+  },
+  "thresholds": {
+    "evidence_coverage": 0.3,
+    "boundary_coverage": 0.5,
+    "declared_numeric_hit": 1,
+    "bigram_hits": 2
+  },
+  "outline": [
+    {
+      "id": "O01",
+      "text": "Cu2O 衍生催化剂在 -1.1 V vs RHE 下 CO 法拉第效率为 71%",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+numeric_hit",
+      "anchors": [
+        "R01",
+        "R06",
+        "R02"
+      ],
+      "numbers": [
+        "1.1",
+        "71"
+      ],
+      "match": {
+        "record": "R01",
+        "num_hit": 2,
+        "bigram_hits": 29,
+        "coverage": 0.935,
+        "score": 4.935
+      }
+    },
+    {
+      "id": "O02",
+      "text": "粗糙化处理后 C2 产物比例提升",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+wording_coverage",
+      "anchors": [
+        "R02"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R02",
+        "num_hit": 0,
+        "bigram_hits": 9,
+        "coverage": 0.692,
+        "score": 0.692
+      }
+    },
+    {
+      "id": "O03",
+      "text": "12 h 恒电位电解后电流密度保持原值的 88%",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+numeric_hit",
+      "anchors": [
+        "R03",
+        "R04"
+      ],
+      "numbers": [
+        "12",
+        "88"
+      ],
+      "match": {
+        "record": "R03",
+        "num_hit": 2,
+        "bigram_hits": 18,
+        "coverage": 0.9,
+        "score": 4.9
+      }
+    },
+    {
+      "id": "O04",
+      "text": "电解液中 K+ 浓度对 C2/C1 选择性的影响尚未取得数据",
+      "kind": "unverified",
+      "source_status": "missing",
+      "rule": "source_status:missing",
+      "anchors": [
+        "R05",
+        "R02"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R05",
+        "num_hit": 0,
+        "bigram_hits": 15,
+        "coverage": 0.6,
+        "score": 0.6
+      }
+    },
+    {
+      "id": "O05",
+      "text": "原位拉曼所测表面 Cu+ 物种在反应 1 h 内是否完全还原",
+      "kind": "unverified",
+      "source_status": "unread",
+      "rule": "source_status:unread",
+      "anchors": [
+        "R04",
+        "R06"
+      ],
+      "numbers": [
+        "1"
+      ],
+      "match": {
+        "record": "R04",
+        "num_hit": 1,
+        "bigram_hits": 0,
+        "coverage": 0.0,
+        "score": 2.0
+      }
+    },
+    {
+      "id": "O06",
+      "text": "不同电位区间的产物分布差异是否由局部 pH 变化主导",
+      "kind": "unverified",
+      "source_status": "access_failed",
+      "rule": "source_status:access_failed",
+      "anchors": [
+        "R07",
+        "R01"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R07",
+        "num_hit": 0,
+        "bigram_hits": 8,
+        "coverage": 0.348,
+        "score": 0.348
+      }
+    },
+    {
+      "id": "O07",
+      "text": "建议后续结合流动池与气体扩散电极进一步放大电流",
+      "kind": "recommendation",
+      "source_status": "read",
+      "rule": "forward_marker_without_numeric_hit",
+      "anchors": [
+        "R03",
+        "R08"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R03",
+        "num_hit": 0,
+        "bigram_hits": 2,
+        "coverage": 0.091,
+        "score": 0.091
+      }
+    }
+  ]
+}
