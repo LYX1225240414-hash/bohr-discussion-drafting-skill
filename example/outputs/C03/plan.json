@@ -1,0 +1,132 @@
+{
+  "case_id": "C03",
+  "schema_version": "1.0",
+  "count": 6,
+  "counts": {
+    "fact": 3,
+    "unverified": 2,
+    "recommendation": 1
+  },
+  "thresholds": {
+    "evidence_coverage": 0.3,
+    "boundary_coverage": 0.5,
+    "declared_numeric_hit": 1,
+    "bigram_hits": 2
+  },
+  "outline": [
+    {
+      "id": "O01",
+      "text": "应激组在悬尾实验中不动时间比对照组延长",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+wording_coverage",
+      "anchors": [
+        "R01",
+        "R03",
+        "R08"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R01",
+        "num_hit": 0,
+        "bigram_hits": 11,
+        "coverage": 0.611,
+        "score": 0.611
+      }
+    },
+    {
+      "id": "O02",
+      "text": "两组在旷场实验中的总路程没有差异",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+numeric_hit",
+      "anchors": [
+        "R02",
+        "R01"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R02",
+        "num_hit": 1,
+        "bigram_hits": 8,
+        "coverage": 0.533,
+        "score": 2.533
+      }
+    },
+    {
+      "id": "O03",
+      "text": "应激组海马 BDNF 蛋白水平下降",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+wording_coverage",
+      "anchors": [
+        "R03",
+        "R01",
+        "R08"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R03",
+        "num_hit": 0,
+        "bigram_hits": 10,
+        "coverage": 0.714,
+        "score": 0.714
+      }
+    },
+    {
+      "id": "O04",
+      "text": "会不会还有别的因素（如饲养笼位、操作者）影响了行为学结果",
+      "kind": "unverified",
+      "source_status": "unread",
+      "rule": "source_status:unread",
+      "anchors": [
+        "R05",
+        "R04"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R05",
+        "num_hit": 0,
+        "bigram_hits": 4,
+        "coverage": 0.148,
+        "score": 0.148
+      }
+    },
+    {
+      "id": "O05",
+      "text": "第二批动物的糖水偏好数据未能取得，无法判断快感缺失",
+      "kind": "unverified",
+      "source_status": "access_failed",
+      "rule": "source_status:access_failed",
+      "anchors": [
+        "R06"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R06",
+        "num_hit": 0,
+        "bigram_hits": 11,
+        "coverage": 0.458,
+        "score": 0.458
+      }
+    },
+    {
+      "id": "O06",
+      "text": "建议后续增加雌性动物并延长应激周期",
+      "kind": "recommendation",
+      "source_status": "read",
+      "rule": "forward_marker_without_numeric_hit",
+      "anchors": [
+        "R07"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R07",
+        "num_hit": 0,
+        "bigram_hits": 5,
+        "coverage": 0.312,
+        "score": 0.312
+      }
+    }
+  ]
+}
