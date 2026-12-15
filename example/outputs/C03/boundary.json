@@ -1,0 +1,41 @@
+{
+  "case_id": "C03",
+  "schema_version": "1.0",
+  "total": 3,
+  "covered": 3,
+  "all_covered": true,
+  "threshold": 0.5,
+  "note": "coverage = 正文与该边界原文的三元组（去空白）覆盖率；coverage>=0.50 记 covered=true；漏一条即 boundary_missing",
+  "items": [
+    {
+      "id": "B01",
+      "kind": "design",
+      "record": "R05",
+      "quote": "行为学测试由同一名操作者完成，未采用盲法评分。",
+      "material": "research_records.md",
+      "line": 7,
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B02",
+      "kind": "limitation",
+      "record": "R06",
+      "quote": "第二批动物的糖水偏好实验因设备故障未完成，数据缺失。",
+      "material": "research_records.md",
+      "line": 8,
+      "coverage": 1.0,
+      "covered": true
+    },
+    {
+      "id": "B03",
+      "kind": "negative",
+      "record": "R07",
+      "quote": "本研究只纳入雄性动物，应激周期为 21 d，未观察更长周期的效应。",
+      "material": "research_records.md",
+      "line": 9,
+      "coverage": 0.966,
+      "covered": true
+    }
+  ]
+}
