@@ -1,0 +1,116 @@
+{
+  "case_id": "C01",
+  "schema_version": "1.0",
+  "count": 5,
+  "counts": {
+    "fact": 3,
+    "unverified": 1,
+    "recommendation": 1
+  },
+  "thresholds": {
+    "evidence_coverage": 0.3,
+    "boundary_coverage": 0.5,
+    "declared_numeric_hit": 1,
+    "bigram_hits": 2
+  },
+  "outline": [
+    {
+      "id": "O01",
+      "text": "在可见光下，Pt 负载量 3 wt% 时产氢速率最高",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+numeric_hit",
+      "anchors": [
+        "R01",
+        "R03",
+        "R07"
+      ],
+      "numbers": [
+        "3"
+      ],
+      "match": {
+        "record": "R01",
+        "num_hit": 1,
+        "bigram_hits": 12,
+        "coverage": 0.571,
+        "score": 2.571
+      }
+    },
+    {
+      "id": "O02",
+      "text": "420 nm 处的表观量子效率为 3.8%",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+numeric_hit",
+      "anchors": [
+        "R02",
+        "R01"
+      ],
+      "numbers": [
+        "420",
+        "3.8"
+      ],
+      "match": {
+        "record": "R02",
+        "num_hit": 2,
+        "bigram_hits": 12,
+        "coverage": 0.706,
+        "score": 4.706
+      }
+    },
+    {
+      "id": "O03",
+      "text": "三次循环后活性保持稳定",
+      "kind": "fact",
+      "source_status": "read",
+      "rule": "read_status+numeric_hit",
+      "anchors": [
+        "R03",
+        "R02",
+        "R01"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R03",
+        "num_hit": 1,
+        "bigram_hits": 3,
+        "coverage": 0.3,
+        "score": 2.3
+      }
+    },
+    {
+      "id": "O04",
+      "text": "负载量继续提高后速率下降的原因是否与遮蔽效应有关",
+      "kind": "unverified",
+      "source_status": "unread",
+      "rule": "source_status:unread",
+      "anchors": [],
+      "numbers": [],
+      "match": {
+        "record": null,
+        "num_hit": 0,
+        "bigram_hits": 0,
+        "coverage": 0.0,
+        "score": 0.0
+      }
+    },
+    {
+      "id": "O05",
+      "text": "建议后续用瞬态吸收光谱确认载流子寿命",
+      "kind": "recommendation",
+      "source_status": "read",
+      "rule": "forward_marker_without_numeric_hit",
+      "anchors": [
+        "R06"
+      ],
+      "numbers": [],
+      "match": {
+        "record": "R06",
+        "num_hit": 0,
+        "bigram_hits": 9,
+        "coverage": 0.529,
+        "score": 0.529
+      }
+    }
+  ]
+}
