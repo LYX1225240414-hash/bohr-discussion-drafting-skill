@@ -1,0 +1,134 @@
+{
+  "case_id": "C01",
+  "schema_version": "1.0",
+  "count": 11,
+  "record_rows": 7,
+  "claim_rows": 4,
+  "dangling_anchors": 0,
+  "dangling": [],
+  "note": "记录行带 material+line+numbers+used_in_body；提纲行 id 为 claim:<提纲编号>，其 anchors 必须在上面的记录行里可解析（dangling_anchors=0）",
+  "items": [
+    {
+      "id": "R01",
+      "record": "在可见光（λ ≥ 420 nm）下测定了 1、2、3、5 wt% Pt/g-C3N4 的产氢速率，3 wt% 时最高，为 1860 μmol g-1 h-1。",
+      "material": "research_records.md",
+      "line": 3,
+      "numbers": [
+        "420",
+        "1",
+        "2",
+        "3",
+        "5",
+        "1860"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R02",
+      "record": "420 nm 单色光下测得表观量子效率 3.8%，重复测定 3 次。",
+      "material": "research_records.md",
+      "line": 4,
+      "numbers": [
+        "420",
+        "3.8",
+        "3"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R03",
+      "record": "循环稳定性实验共 3 次，每次 4 h，第三次结束后产氢速率 1790 μmol g-1 h-1，未见明显衰减。",
+      "material": "research_records.md",
+      "line": 5,
+      "numbers": [
+        "3",
+        "4",
+        "1790",
+        "1"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R04",
+      "record": "5 wt% 样品产氢速率降至 1240 μmol g-1 h-1，未观察到样品颜色与晶相的变化。",
+      "material": "research_records.md",
+      "line": 6,
+      "numbers": [
+        "5",
+        "1240",
+        "1"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R05",
+      "record": "全部实验均在 25 °C、常压、10 vol% 三乙醇胺水溶液中进行，每次实验只采一个气样，仅做单点采样。",
+      "material": "research_records.md",
+      "line": 7,
+      "numbers": [
+        "25",
+        "10"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R06",
+      "record": "本工作未进行瞬态吸收光谱表征，载流子寿命数据缺失。",
+      "material": "research_records.md",
+      "line": 8,
+      "numbers": [],
+      "used_in_body": true
+    },
+    {
+      "id": "R07",
+      "record": "3 wt% 样品 BET 比表面积 78 m2 g-1，5 wt% 样品为 62 m2 g-1。",
+      "material": "research_records.md",
+      "line": 9,
+      "numbers": [
+        "3",
+        "78",
+        "1",
+        "5",
+        "62"
+      ],
+      "used_in_body": false
+    },
+    {
+      "id": "claim:O01",
+      "outline": "在可见光下，Pt 负载量 3 wt% 时产氢速率最高",
+      "kind": "fact",
+      "anchors": [
+        "R01",
+        "R03",
+        "R07"
+      ]
+    },
+    {
+      "id": "claim:O02",
+      "outline": "420 nm 处的表观量子效率为 3.8%",
+      "kind": "fact",
+      "anchors": [
+        "R02",
+        "R01"
+      ]
+    },
+    {
+      "id": "claim:O03",
+      "outline": "三次循环后活性保持稳定",
+      "kind": "fact",
+      "anchors": [
+        "R03",
+        "R02",
+        "R01"
+      ]
+    },
+    {
+      "id": "claim:O05",
+      "outline": "建议后续用瞬态吸收光谱确认载流子寿命",
+      "kind": "recommendation",
+      "anchors": [
+        "R06"
+      ]
+    }
+  ]
+}
