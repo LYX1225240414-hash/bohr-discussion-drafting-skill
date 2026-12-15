@@ -1,0 +1,75 @@
+{
+  "case_id": "C03",
+  "schema_version": "1.0",
+  "tool": "discussion-drafting-guard",
+  "tool_version": "v1.1.0",
+  "python": "stdlib-only",
+  "network": false,
+  "clock": false,
+  "random": false,
+  "steps": [
+    {
+      "step": 1,
+      "name": "prepare",
+      "script": "scripts/prepare.py",
+      "action": "提纲三分类（fact/recommendation/unverified）与边界清单（limitation>design>negative）",
+      "inputs": [
+        "case.json",
+        "materials/*"
+      ],
+      "outputs": [
+        "brief.json",
+        "outline_plan.md",
+        "boundary.md"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "compose",
+      "script": "scripts/compose.py",
+      "action": "生成合规底稿：事实句逐字取记录、待核实写成开放问题、边界逐条引用，不新增事实",
+      "inputs": [
+        "brief.json"
+      ],
+      "outputs": [
+        "draft_baseline.md",
+        "baseline.json"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "finalize",
+      "script": "scripts/finalize.py",
+      "action": "回读正文做七项审计，写十件产物",
+      "inputs": [
+        "brief.json",
+        "discussion_agent.md|draft_baseline.md"
+      ],
+      "outputs": [
+        "result.json",
+        "discussion.md",
+        "claim_ledger.json",
+        "audit.json",
+        "evidence.json",
+        "boundary.json",
+        "plan.json",
+        "summary.md",
+        "run-log.json",
+        "manifest.json"
+      ]
+    }
+  ],
+  "counts": {
+    "outline": 6,
+    "boundary": 3,
+    "boundary_covered": 3,
+    "sentences": 18,
+    "chars": 610,
+    "issues": 0,
+    "evidence": 14
+  },
+  "status": "ok",
+  "notes": [
+    "产物不含墙钟时间戳，同一输入重复运行逐字节一致；耗时只打印在终端。"
+  ]
+}
