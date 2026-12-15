@@ -159,11 +159,11 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 | `scripts/finalize.py` | 7 项审计、`result.json` 与镜像，调用 `artifacts.py` 写齐 10 件产物 | 367 |
 | `scripts/artifacts.py` | 由 brief/audit/result 派生另外 6 件产物（evidence/boundary/plan/summary/run-log/manifest），无时钟无随机 | 277 |
 | `scripts/run_case.py` | 一条命令串起三步 | 55 |
-| `scripts/verify_outputs.py` | 独立复核器：不 import 内核，从 10 件产物重算全部数字并回原文核对行号，输出 `problems: N` | 517 |
+| `scripts/verify_outputs.py` | 独立复核器：不 import 内核，从 10 件产物重算全部数字并回原文核对行号，输出 `problems: N` | 519 |
 | `example/cases/C01..C03/input/` | 基础/进阶/挑战三个示例案例（`case.json` + `materials/`） | — |
 | `example/outputs/C01..C03/` | 上面三个案例的**真实跑出来的**产物（每个 10 件：`result.json`、`discussion.md`、`claim_ledger.json`、`audit.json`、`evidence.json`、`boundary.json`、`plan.json`、`summary.md`、`run-log.json`、`manifest.json`），用于对照「输入 → 产物」并核对判定口径；不是预置答案，重跑会得到逐字节相同的文件 | — |
 
-包内文本文件 46 个（含示例案例与示例产物）、总计 221.6KB、单文件最大 23.8KB（`scripts/verify_outputs.py`），无符号链接、无二进制、无 `__pycache__`。
+包内文本文件 46 个（含示例案例与示例产物）、总计 229.6KB、单文件最大 23.9KB（`scripts/verify_outputs.py`），无符号链接、无二进制、无 `__pycache__`。
 
 ## 7. 最小示例
 
