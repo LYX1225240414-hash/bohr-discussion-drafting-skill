@@ -1,0 +1,152 @@
+{
+  "case_id": "C02",
+  "schema_version": "1.0",
+  "count": 15,
+  "record_rows": 8,
+  "claim_rows": 7,
+  "dangling_anchors": 0,
+  "dangling": [],
+  "note": "记录行带 material+line+numbers+used_in_body；提纲行 id 为 claim:<提纲编号>，其 anchors 必须在上面的记录行里可解析（dangling_anchors=0）",
+  "items": [
+    {
+      "id": "R01",
+      "record": "在 0.1 M KHCO3 中测定了 Cu2O 衍生催化剂的产物分布，-1.1 V vs RHE 下 CO 法拉第效率为 71%，H2 为 22%。",
+      "material": "research_records.md",
+      "line": 3,
+      "numbers": [
+        "0.1",
+        "1.1",
+        "71",
+        "22"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R02",
+      "record": "粗糙化处理后 C2 产物（乙烯与乙醇）合计法拉第效率由 9% 升至 26%，C1 产物相应下降。",
+      "material": "research_records.md",
+      "line": 4,
+      "numbers": [
+        "9",
+        "26"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R03",
+      "record": "12 h 恒电位电解后电流密度保持初始值的 88%，电解后电极表面未观察到明显脱落。",
+      "material": "research_records.md",
+      "line": 5,
+      "numbers": [
+        "12",
+        "88"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R04",
+      "record": "所有电解测试均在同一批电极上完成，每个电位点只测一次，未做多次平行取样。",
+      "material": "research_records.md",
+      "line": 6,
+      "numbers": [],
+      "used_in_body": true
+    },
+    {
+      "id": "R05",
+      "record": "电解液中 K+ 浓度梯度实验未进行，C2/C1 选择性随 K+ 变化的数据缺失。",
+      "material": "research_records.md",
+      "line": 7,
+      "numbers": [],
+      "used_in_body": true
+    },
+    {
+      "id": "R06",
+      "record": "原位拉曼仅在开路与 -1.1 V 两个状态采集，反映反应中间态的连续谱未采集。",
+      "material": "research_records.md",
+      "line": 8,
+      "numbers": [
+        "1.1"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R07",
+      "record": "不同电位区间局部 pH 的原位测量受参比电极位置限制，未能开展。",
+      "material": "research_records.md",
+      "line": 9,
+      "numbers": [],
+      "used_in_body": true
+    },
+    {
+      "id": "R08",
+      "record": "未使用流动池，所有测试在 H 型电解池中进行，传质条件与工业电解槽不同。",
+      "material": "research_records.md",
+      "line": 10,
+      "numbers": [],
+      "used_in_body": false
+    },
+    {
+      "id": "claim:O01",
+      "outline": "Cu2O 衍生催化剂在 -1.1 V vs RHE 下 CO 法拉第效率为 71%",
+      "kind": "fact",
+      "anchors": [
+        "R01",
+        "R06",
+        "R02"
+      ]
+    },
+    {
+      "id": "claim:O02",
+      "outline": "粗糙化处理后 C2 产物比例提升",
+      "kind": "fact",
+      "anchors": [
+        "R02"
+      ]
+    },
+    {
+      "id": "claim:O03",
+      "outline": "12 h 恒电位电解后电流密度保持原值的 88%",
+      "kind": "fact",
+      "anchors": [
+        "R03",
+        "R04"
+      ]
+    },
+    {
+      "id": "claim:O04",
+      "outline": "电解液中 K+ 浓度对 C2/C1 选择性的影响尚未取得数据",
+      "kind": "unverified",
+      "anchors": [
+        "R05",
+        "R02"
+      ]
+    },
+    {
+      "id": "claim:O05",
+      "outline": "原位拉曼所测表面 Cu+ 物种在反应 1 h 内是否完全还原",
+      "kind": "unverified",
+      "anchors": [
+        "R04",
+        "R06"
+      ]
+    },
+    {
+      "id": "claim:O06",
+      "outline": "不同电位区间的产物分布差异是否由局部 pH 变化主导",
+      "kind": "unverified",
+      "anchors": [
+        "R07",
+        "R01"
+      ]
+    },
+    {
+      "id": "claim:O07",
+      "outline": "建议后续结合流动池与气体扩散电极进一步放大电流",
+      "kind": "recommendation",
+      "anchors": [
+        "R03",
+        "R08"
+      ]
+    }
+  ]
+}
