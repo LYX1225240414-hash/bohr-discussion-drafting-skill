@@ -16,8 +16,9 @@ description: 从研究记录与合作者提纲起草论文讨论正文：先按�
 | 工作目录 | `/app/work`（中间产物写这里） |
 | 最终机器可读结果 | `/app/output/result.json`（同时镜像到 `/app/outputs/result.json`） |
 | 正文交付 | 最终响应正文给出完整讨论正文；同时落盘 `/app/output/discussion.md` |
+| 全部产物（10 件） | `/app/output/` 下：`result.json`、`discussion.md`、`claim_ledger.json`、`audit.json`、`evidence.json`、`boundary.json`、`plan.json`、`summary.md`、`run-log.json`、`manifest.json`（逐件见 §3.1） |
 
-预算：64 次模型请求 / 900 秒 / 单次响应 ≤16384 tokens。本包全部脚本只依赖 Python 标准库（`json/os/re/sys/argparse/hashlib`），无网络、无第三方包、无外部渲染器；三案例端到端单次耗时 < 0.5 秒。
+预算：64 次模型请求 / 900 秒 / 单次响应 ≤16384 tokens。本包全部脚本只依赖 Python 标准库（`json/os/re/sys/argparse/hashlib`），无网络、无第三方包、无外部渲染器；单案例端到端（三条脚本各起一次 Python，写齐 10 件产物）实测 0.8–0.9 秒，远低于 900 秒预算。
 
 ## 2. 三步流程（每步都可单独跑）
 
@@ -92,6 +93,23 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 
 `result.json` 必须同时写一份到 `/app/outputs/result.json`（仅当输出目录名恰为 `output` 时镜像）。
 
+### 3.1 全量产物清单（10 件，正常运行每次都写齐）
+
+下表每一件都由 `finalize.py`（经 `scripts/artifacts.py`）在写 `result.json` 的同一命令里一次落盘，字段名与 `result.json` 逐字一致；`verify_outputs.py` 可独立复算全部数字。同一输入重复运行十个文件逐字节一致（无时间戳、无随机、无集合遍历顺序）。
+
+| 文件 | 内容与字段 | 判定/核对要点 |
+|---|---|---|
+| `result.json` | §3 全部字段 | 外层契约；`status=ok` 当且仅当 `audit.ok=true` 且 `issues` 中没有 `agent_body_rejected` |
+| `discussion.md` | 交付正文纯文本（与 `result.result.text` 逐字节相同，末尾单个换行） | `sha256` 等于 `reproducibility.sha256` |
+| `claim_ledger.json` | `{case_id, sentences[], boundary[]}`；`sentences` 逐句 `{id:"S01"…, text, claim_type, anchors[], evidence_coverage, checks[]}` | 行数 = 正文句数；`claim_type` 计数与 `audit.json.sentence_types` 相同 |
+| `audit.json` | `{case_id, ok, checks{}, issues[], sentence_types{}}` | 与 `result.audit` 逐字段相同 |
+| `evidence.json` | `{case_id, schema_version, count, record_rows, claim_rows, dangling_anchors, dangling[], items[]}`；`items` 即 `result.evidence`：记录行 `{id:"R01", record, material, line, numbers[], used_in_body}`；提纲行 `{id:"claim:O01", outline, kind, anchors[]}` | `count = record_rows + claim_rows = len(items)`；`dangling_anchors = 0`（每个 `claim:*` 的 anchors 都能在记录行里解析到 material+line） |
+| `boundary.json` | `{case_id, schema_version, total, covered, all_covered, threshold:0.50, items[]}`；每项 `{id:"B01", kind, record, quote, material, line, coverage, covered}` | `covered = count(covered=true)`；`covered == (coverage >= 0.50)`；`coverage` = 正文与该边界原文三元组（去空白）覆盖率，可复算 |
+| `plan.json` | `{case_id, schema_version, count, counts{fact,unverified,recommendation}, thresholds{evidence_coverage:0.30, boundary_coverage:0.50, declared_numeric_hit:1, bigram_hits:2}, outline[]}`；每项 `{id:"O01", text, kind, source_status, rule, anchors[], numbers[], match{record,num_hit,bigram_hits,coverage,score}}` | `counts` 与 `outline` 实际计数一致；`fact` 必有 `anchors`；`rule` 说明判定依据（`read_status+numeric_hit` / `read_status+wording_coverage` / `read_status+bigram_hits` / `read_status+declared_refs` / `unlabelled_status+numeric_hit` / `forward_marker_without_numeric_hit` / `source_status:unread|missing|access_failed` / `no_evidence_match`） |
+| `summary.md` | 一页小结：指标表（`case_id/status/body_source/char_count/word_range/in_range/paragraphs/sentences/language/outline_total/outline_fact/outline_unverified/outline_recommendation/boundary_covered/boundary_total/evidence_rows/claim_rows/issues/uncertainties`）+ 提纲判定表 + 边界清单表 + 审计发现 + 待核实清单 + 产物清单 | 指标表每个值都与 `result.json`/`audit.json`/`boundary.json`/`plan.json` 的对应数值逐字一致 |
+| `run-log.json` | `{case_id, schema_version, tool:"discussion-drafting-guard", tool_version, python:"stdlib-only", network:false, clock:false, random:false, steps[3]{step,name,script,action,inputs,outputs}, counts{outline,boundary,boundary_covered,sentences,chars,issues,evidence}, status, notes[]}` | `steps` 固定 prepare → compose → finalize；`counts` 与产物实数一致；不含墙钟时间 |
+| `manifest.json` | `{case_id, skill_version, schema_version, count:9, note, files[]}`；每项 `{path, bytes, sha256}` | `count=9`，列出除自身外的九件；`bytes`/`sha256` 与磁盘文件逐字节一致 |
+
 ## 4. 审计的 7 项判定（步骤 3，全部机械可复算）
 
 | # | 检查 | 判据 | issue code |
@@ -127,19 +145,25 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 | 输出目录不可写 | 报错退出，不静默；`/app/outputs` 镜像失败不影响主产物 | 5 |
 | 审计有发现 | 产物全部落盘，`status=partial` | 4 |
 
+凡进入步骤 3（`finalize.py`）的路径——正常、`status=partial`、Agent 正文被拒回落底稿——都一次写齐 §3.1 的 10 件产物。只有步骤 1 就判定案例不可用（`case_unusable`）或没有提纲（`no_outline`）时提前返回，此时写 `brief.json` 与契约同形的 `result.json`（`status=partial`、空 `result.text`、`audit.issues[0].code` 为 `case_unusable`/`no_outline`），不写其余九件。
+
+需要复核交付物时（人工或评委，不是 Agent 的运行时步骤）：`python3 /skills/weekly-skill/scripts/verify_outputs.py --out /app/output --input-dir /input`。它不 import 任何内核脚本，独立从产物重算全部数字（字数、句数、台账、审计计数、边界覆盖率、锚点可解析、plan 计数、summary 指标表、run-log 计数、manifest 哈希，并可回原文核对引用的行），只输出 `problems: N`，`N=0` 时退出码 0。
+
 ## 6. 资源清单（全部纯文本，标准库）
 
 | 文件 | 作用 | 约行数 |
 |---|---|---|
 | `scripts/case_io.py` | 案例定位/解码（utf-8→gb18030 回退）、提纲与记录解析、文本工具 | 465 |
-| `scripts/prepare.py` | 三步分类、边界清单、`brief.json`/`outline_plan.md`/`boundary.md` | 237 |
+| `scripts/prepare.py` | 三步分类、边界清单、`brief.json`/`outline_plan.md`/`boundary.md` | 275 |
 | `scripts/compose.py` | 合规底稿（无随机、无时钟，句式按索引轮换） | 287 |
-| `scripts/finalize.py` | 7 项审计、`result.json` 与镜像 | 330 |
+| `scripts/finalize.py` | 7 项审计、`result.json` 与镜像，调用 `artifacts.py` 写齐 10 件产物 | 367 |
+| `scripts/artifacts.py` | 由 brief/audit/result 派生另外 6 件产物（evidence/boundary/plan/summary/run-log/manifest），无时钟无随机 | 277 |
 | `scripts/run_case.py` | 一条命令串起三步 | 55 |
+| `scripts/verify_outputs.py` | 独立复核器：不 import 内核，从 10 件产物重算全部数字并回原文核对行号，输出 `problems: N` | 517 |
 | `example/cases/C01..C03/input/` | 基础/进阶/挑战三个示例案例（`case.json` + `materials/`） | — |
-| `example/outputs/C01..C03/` | 上面三个案例的**真实跑出来的**产物（每个 4 件：`result.json`、`discussion.md`、`claim_ledger.json`、`audit.json`），用于对照「输入 → 产物」并核对判定口径；不是预置答案，重跑会得到逐字节相同的文件 | — |
+| `example/outputs/C01..C03/` | 上面三个案例的**真实跑出来的**产物（每个 10 件：`result.json`、`discussion.md`、`claim_ledger.json`、`audit.json`、`evidence.json`、`boundary.json`、`plan.json`、`summary.md`、`run-log.json`、`manifest.json`），用于对照「输入 → 产物」并核对判定口径；不是预置答案，重跑会得到逐字节相同的文件 | — |
 
-包内文本文件 26 个（含示例案例与示例产物）、总计约 141KB、单文件最大 18.0KB（`scripts/case_io.py`），无符号链接、无二进制、无 `__pycache__`。
+包内文本文件 46 个（含示例案例与示例产物）、总计 221.6KB、单文件最大 23.8KB（`scripts/verify_outputs.py`），无符号链接、无二进制、无 `__pycache__`。
 
 ## 7. 最小示例
 
@@ -155,7 +179,13 @@ $ python3 -c "import json;d=json.load(open('/tmp/o/result.json'));print(d['statu
 ok 603 14 3
 ```
 
-`/tmp/o` 下四件产物：`result.json`、`discussion.md`、`claim_ledger.json`、`audit.json`。
+`/tmp/o` 下十件产物：`result.json`、`discussion.md`、`claim_ledger.json`、`audit.json`、`evidence.json`、`boundary.json`、`plan.json`、`summary.md`、`run-log.json`、`manifest.json`。独立复核：
+
+```bash
+$ python3 /skills/weekly-skill/scripts/verify_outputs.py --out /tmp/o \
+    --input-dir /skills/weekly-skill/example/cases/C01/input
+problems: 0
+```
 
 ## 8. 复用到新案例
 
@@ -164,3 +194,4 @@ ok 603 14 3
 3. 看 `boundary.md`：漏掉的边界就补进记录原文（脚本只认材料里写下的句子）。
 4. 按 §2 步骤 2 写正文、步骤 3 审计；审计不过先改正文，不要改审计阈值。
 5. 案例文体或字数要求不同时，只改 `case.json` 的 `style` / `word_range`，其余不动。
+6. 换案例后想核对交付物：`python3 scripts/verify_outputs.py --out <输出目录> --input-dir <案例输入目录>`，应输出 `problems: 0`。
