@@ -1,0 +1,152 @@
+{
+  "case_id": "C03",
+  "schema_version": "1.0",
+  "count": 14,
+  "record_rows": 8,
+  "claim_rows": 6,
+  "dangling_anchors": 0,
+  "dangling": [],
+  "note": "记录行带 material+line+numbers+used_in_body；提纲行 id 为 claim:<提纲编号>，其 anchors 必须在上面的记录行里可解析（dangling_anchors=0）",
+  "items": [
+    {
+      "id": "R01",
+      "record": "悬尾实验中，应激组不动时间为 148 s，对照组为 96 s，每组 10 只。",
+      "material": "research_records.md",
+      "line": 3,
+      "numbers": [
+        "148",
+        "96",
+        "10"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R02",
+      "record": "旷场实验中两组总路程分别为 3120 cm 与 3185 cm，未观察到显著差异。",
+      "material": "research_records.md",
+      "line": 4,
+      "numbers": [
+        "3120",
+        "3185"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R03",
+      "record": "应激组海马 BDNF 蛋白相对表达量为 0.68，对照组为 1.00，Western blot 重复 3 次。",
+      "material": "research_records.md",
+      "line": 5,
+      "numbers": [
+        "0.68",
+        "1.00",
+        "3"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R04",
+      "record": "所有动物均为 8 周龄雄性 C57BL/6J，单笼饲养，行为学测试在 09:00–12:00 完成。",
+      "material": "research_records.md",
+      "line": 6,
+      "numbers": [
+        "8",
+        "09",
+        "00",
+        "12"
+      ],
+      "used_in_body": false
+    },
+    {
+      "id": "R05",
+      "record": "行为学测试由同一名操作者完成，未采用盲法评分。",
+      "material": "research_records.md",
+      "line": 7,
+      "numbers": [],
+      "used_in_body": true
+    },
+    {
+      "id": "R06",
+      "record": "第二批动物的糖水偏好实验因设备故障未完成，数据缺失。",
+      "material": "research_records.md",
+      "line": 8,
+      "numbers": [],
+      "used_in_body": true
+    },
+    {
+      "id": "R07",
+      "record": "本研究只纳入雄性动物，应激周期为 21 d，未观察更长周期的效应。",
+      "material": "research_records.md",
+      "line": 9,
+      "numbers": [
+        "21"
+      ],
+      "used_in_body": true
+    },
+    {
+      "id": "R08",
+      "record": "血清皮质酮在应激组为 186 ng mL-1，对照组为 121 ng mL-1。",
+      "material": "research_records.md",
+      "line": 10,
+      "numbers": [
+        "186",
+        "1",
+        "121"
+      ],
+      "used_in_body": false
+    },
+    {
+      "id": "claim:O01",
+      "outline": "应激组在悬尾实验中不动时间比对照组延长",
+      "kind": "fact",
+      "anchors": [
+        "R01",
+        "R03",
+        "R08"
+      ]
+    },
+    {
+      "id": "claim:O02",
+      "outline": "两组在旷场实验中的总路程没有差异",
+      "kind": "fact",
+      "anchors": [
+        "R02",
+        "R01"
+      ]
+    },
+    {
+      "id": "claim:O03",
+      "outline": "应激组海马 BDNF 蛋白水平下降",
+      "kind": "fact",
+      "anchors": [
+        "R03",
+        "R01",
+        "R08"
+      ]
+    },
+    {
+      "id": "claim:O04",
+      "outline": "会不会还有别的因素（如饲养笼位、操作者）影响了行为学结果",
+      "kind": "unverified",
+      "anchors": [
+        "R05",
+        "R04"
+      ]
+    },
+    {
+      "id": "claim:O05",
+      "outline": "第二批动物的糖水偏好数据未能取得，无法判断快感缺失",
+      "kind": "unverified",
+      "anchors": [
+        "R06"
+      ]
+    },
+    {
+      "id": "claim:O06",
+      "outline": "建议后续增加雌性动物并延长应激周期",
+      "kind": "recommendation",
+      "anchors": [
+        "R07"
+      ]
+    }
+  ]
+}
